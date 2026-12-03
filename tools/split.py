@@ -2,7 +2,7 @@
 import sys, os
 from PIL import Image
 def white(p):
-    im = Image.open(p).convert('RGBA'); bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); return bg.convert('RGB')
+    im = Image.open(p).convert('RGBA'); bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); return bg.convert('RGB').point(lambda v: 255 if v > 242 else v)  # 生成画像のうっすら灰色の地だけ純白に（形は触らない）
 def bands(g, axis_len, ink):
     out, s = [], None
     for i in range(axis_len):

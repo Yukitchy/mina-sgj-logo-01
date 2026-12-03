@@ -5,12 +5,12 @@ NOTES = json.load(open('tools/notes.json'))  # {"1": ["名前", "違いの一言
 E = html.escape
 CSS = '''*{box-sizing:border-box;margin:0}body{font:15px/1.7 "Inter","Hiragino Sans",system-ui,sans-serif;color:#1D2522;background:#F6F7F5}
 .wrap{max-width:1120px;margin:0 auto;padding:56px 24px 96px}h1{font-size:28px;letter-spacing:-.01em}.lead{color:#56615C;margin:8px 0 40px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:32px 16px 64px}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:32px 16px 64px}}
 .card{background:#fff;border:1px solid #E3E7E4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card a.hit{color:inherit;text-decoration:none}.lock{aspect-ratio:16/7;display:grid;place-items:center;padding:24px}.lock img{max-width:100%;max-height:100%}
-.meta{padding:0 24px 16px}.no{font:600 13px/1 "Inter",sans-serif;color:#0E7A5F}.name{font-size:17px;font-weight:700;margin:6px 0 2px}.note{color:#56615C;font-size:14px}
+.meta{padding:0 24px 16px}.no{font:600 13px/1 "Inter",sans-serif;color:#0E7A5F}.name{font-size:17px;font-weight:700;margin:6px 0 2px}.note{color:#56615C;font-size:14px;text-wrap:pretty}
 .hdr{margin:0 24px;border:1px solid #E3E7E4;border-radius:8px;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 16px}
-.hdr img{height:36px}.hdr nav{display:flex;gap:16px;font-size:13px;color:#56615C}@media(max-width:420px){.hdr nav span:nth-child(n+2){display:none}}
+.hdr img{height:36px;max-width:60%;object-fit:contain;object-position:left}.hdr nav{display:flex;gap:16px;font-size:13px;color:#56615C}@media(max-width:420px){.hdr nav span:nth-child(n+2){display:none}}
 .fav{display:flex;align-items:center;gap:20px;padding:16px 24px 24px}.tab{display:flex;align-items:center;gap:8px;background:#EEF1EF;border-radius:8px 8px 0 0;padding:8px 14px;font-size:12px}
 .tab img{width:16px;height:16px}.fav .s32{width:32px;height:32px}.fav .s60{width:60px;height:60px;border-radius:14px;border:1px solid #E3E7E4}.lbl{font-size:12px;color:#8A938F;padding:0 24px}
 .solo .lock{aspect-ratio:auto;min-height:320px}.back{display:inline-block;margin-bottom:24px;color:#0E7A5F}'''
